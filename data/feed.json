@@ -1,13 +1,13 @@
 {
-  "checked": "2026-12-23T11:41:38+00:00",
-  "lastOK": "2026-12-23T11:41:38+00:00",
+  "checked": "2026-12-23T19:12:07+00:00",
+  "lastOK": "2026-12-23T19:12:07+00:00",
   "sources": [
     {
       "key": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -15,7 +15,7 @@
       "name": "Anthropic",
       "url": "https://www.anthropic.com/news",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -23,7 +23,7 @@
       "name": "Anthropic 研究",
       "url": "https://www.anthropic.com/research",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -31,7 +31,7 @@
       "name": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "name": "Google AI",
       "url": "https://blog.google/technology/ai/rss/",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -47,7 +47,7 @@
       "name": "Gemini",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -55,7 +55,7 @@
       "name": "DeepSeek",
       "url": "https://api-docs.deepseek.com/updates/",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -63,7 +63,7 @@
       "name": "Hugging Face",
       "url": "https://huggingface.co/blog/feed.xml",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -71,7 +71,7 @@
       "name": "通义千问",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "name": "Kimi",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -87,7 +87,7 @@
       "name": "智谱",
       "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     },
     {
@@ -95,11 +95,23 @@
       "name": "arXiv · AI",
       "url": "https://rss.arxiv.org/rss/cs.AI",
       "ok": true,
-      "lastOK": "2026-12-23T11:41:38+00:00",
+      "lastOK": "2026-12-23T19:12:07+00:00",
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "7c825765ca73",
+      "date": "2026-12-23",
+      "field": "综合",
+      "title": "Animating worlds",
+      "by": "OpenAI",
+      "url": "https://openai.com/index/animating-worlds",
+      "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "channel": "openai",
+      "source": "OpenAI",
+      "kind": "机构发布"
+    },
     {
       "id": "62da1834bcfe",
       "date": "2026-12-23",
@@ -713,18 +725,6 @@
       "kind": "机构发布"
     },
     {
-      "id": "8d12fe1fc953",
-      "date": "2026-12-21",
-      "field": "模型",
-      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-      "by": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-      "channel": "openai",
-      "source": "OpenAI",
-      "kind": "机构发布"
-    },
-    {
       "id": "7bcfd617ed67",
       "date": "2026-12-21",
       "field": "模型",
@@ -735,6 +735,18 @@
       "channel": "openai",
       "source": "OpenAI",
       "kind": "模型更新"
+    },
+    {
+      "id": "8d12fe1fc953",
+      "date": "2026-12-21",
+      "field": "模型",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "by": "OpenAI",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "channel": "openai",
+      "source": "OpenAI",
+      "kind": "机构发布"
     },
     {
       "id": "3375bd44f8c6",
@@ -1193,18 +1205,6 @@
       "kind": "机构发布"
     },
     {
-      "id": "e86aae62215a",
-      "date": "2026-12-15",
-      "field": "编程",
-      "title": "Dynamic Weird Machine Programming",
-      "by": "OpenAI",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
-      "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
-      "channel": "openai",
-      "source": "OpenAI",
-      "kind": "机构发布"
-    },
-    {
       "id": "4e15380ee7ce",
       "date": "2026-12-15",
       "field": "综合",
@@ -1212,6 +1212,18 @@
       "by": "OpenAI",
       "url": "https://openai.com/index/the-judgement-bubble",
       "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "channel": "openai",
+      "source": "OpenAI",
+      "kind": "机构发布"
+    },
+    {
+      "id": "e86aae62215a",
+      "date": "2026-12-15",
+      "field": "编程",
+      "title": "Dynamic Weird Machine Programming",
+      "by": "OpenAI",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
       "channel": "openai",
       "source": "OpenAI",
       "kind": "机构发布"
@@ -1469,18 +1481,6 @@
       "kind": "机构发布"
     },
     {
-      "id": "5410625b4f9d",
-      "date": "2026-12-14",
-      "field": "编程",
-      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-      "by": "OpenAI",
-      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-      "summary": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
-      "channel": "openai",
-      "source": "OpenAI",
-      "kind": "机构发布"
-    },
-    {
       "id": "cf43bdf13289",
       "date": "2026-12-14",
       "field": "编程",
@@ -1488,6 +1488,18 @@
       "by": "OpenAI",
       "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
       "summary": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
+      "channel": "openai",
+      "source": "OpenAI",
+      "kind": "机构发布"
+    },
+    {
+      "id": "5410625b4f9d",
+      "date": "2026-12-14",
+      "field": "编程",
+      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "by": "OpenAI",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "summary": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
       "channel": "openai",
       "source": "OpenAI",
       "kind": "机构发布"
@@ -2045,18 +2057,6 @@
       "kind": "机构发布"
     },
     {
-      "id": "7dd96501f27b",
-      "date": "2026-12-04",
-      "field": "综合",
-      "title": "Expanding AI access for California’s public servants",
-      "by": "OpenAI",
-      "url": "https://openai.com/index/expanding-ai-access-california-government",
-      "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
-      "channel": "openai",
-      "source": "OpenAI",
-      "kind": "机构发布"
-    },
-    {
       "id": "6e69e73d9436",
       "date": "2026-12-04",
       "field": "模型",
@@ -2223,6 +2223,30 @@
       "channel": "deepmind",
       "source": "Google DeepMind",
       "kind": "机构发布"
+    },
+    {
+      "id": "36246a8c730b",
+      "date": "2026-12-01",
+      "field": "模型",
+      "title": "GLM-5.4-BF16",
+      "by": "智谱",
+      "url": "https://huggingface.co/zai-org/GLM-5.4-BF16",
+      "summary": "智谱 的 Hugging Face 仓库建档。任务类型为 文本生成。日期取仓库创建日，正式发布日期请核对模型卡。",
+      "channel": "zai-org",
+      "source": "智谱",
+      "kind": "模型仓库"
+    },
+    {
+      "id": "76db316bfc8e",
+      "date": "2026-12-01",
+      "field": "模型",
+      "title": "GLM-5.4",
+      "by": "智谱",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "summary": "智谱 的 Hugging Face 仓库建档。任务类型为 文本生成。日期取仓库创建日，正式发布日期请核对模型卡。",
+      "channel": "zai-org",
+      "source": "智谱",
+      "kind": "模型仓库"
     },
     {
       "id": "af6f245f558b",
