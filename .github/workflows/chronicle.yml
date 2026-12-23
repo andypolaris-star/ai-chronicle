@@ -1,0 +1,95 @@
+name: AI 发展史 · 采集与发布
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 操作
+        type: choice
+        options: [仅刷新, 普通收录, 重大收录, 撤下或恢复, 隐藏动态, 仅用缓存发布]
+        default: 仅刷新
+        required: true
+      news_id:
+        description: 动态编号（从前沿动态复制，刷新时留空）
+        type: string
+      title:
+        description: 公开标题（40 字以内，原题太长时必填）
+        type: string
+      summary:
+        description: 公开简介（600 字以内，默认用来源摘要）
+        type: string
+      field:
+        description: 收录领域
+        type: choice
+        options: [自动, 理论, 模型, 多模态, 数学, 科学, 编程, 机器人]
+        default: 自动
+
+permissions: {}
+concurrency:
+  group: ai-chronicle-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: 检查采集与收录规则
+        run: python3 -B -m unittest -v
+      - name: 处理收录或采集最新消息
+        env:
+          REVIEW_ACTION: ${{ inputs.task }}
+          NEWS_ID: ${{ inputs.news_id }}
+          NEWS_TITLE: ${{ inputs.title }}
+          NEWS_SUMMARY: ${{ inputs.summary }}
+          NEWS_FIELD: ${{ inputs.field }}
+        run: |
+          case "$REVIEW_ACTION" in
+            '仅用缓存发布') python3 -B update.py --offline ;;
+            ''|'仅刷新') python3 -B update.py --fetch --offline ;;
+            *) python3 -B update.py --review --offline ;;
+          esac
+      - name: 验证网站和时间线
+        run: |
+          node --check site/app.js
+          node test_site.cjs
+      - name: 只保存动态和人工收录结果
+        run: |
+          git add -- data/feed.json data/selection.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "更新前沿动态与收录记录"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+          retention-days: 1
+  deploy:
+    needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: 发布网站
+        id: publish
+        uses: actions/deploy-pages@v5

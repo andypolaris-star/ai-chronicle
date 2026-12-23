@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="沿着 1943 年至今的金色曲线探索 AI 发展史，查阅人工整理的里程碑、机构公告与近期预印本。">
+<title>AI 发展史 · 交互时间线</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="main.css">
+<script src="events.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+ <button class="brand" id="home" title="回到历史全景"><img src="mark.svg" alt=""><b>AI 发展史</b><em>AI TIMELINE</em></button>
+ <nav>
+ <button id="timeline" class="on"><i data-ico="curve"></i>时间线</button>
+ <button id="frontier"><i data-ico="broadcast"></i>前沿动态</button>
+ <button id="archive"><i data-ico="list"></i>事件索引</button>
+ <button id="faves"><i data-ico="save"></i>收藏<span id="savedCount"></span></button>
+ </nav>
+ <div class="actions">
+ <button id="find" aria-label="搜索事件"><i data-ico="search"></i><span>搜索事件、人物</span><kbd>/</kbd></button>
+ <button class="iconbtn" id="full" title="全屏" aria-label="切换全屏"><i data-ico="full"></i></button>
+ <button class="iconbtn" id="info" title="探索指南与数据说明" aria-label="探索指南"><i data-ico="info"></i></button>
+ </div>
+</header>
+<main>
+ <section class="legend">
+ <div class="toprow">
+  <div class="numbers"><h1 id="period">1943 <span></span> 2026</h1><span id="count"></span></div>
+  <div class="options">
+    <button id="keyOnly" role="switch" aria-checked="false"><span class="switch"></span>只看重大事件</button>
+    <button class="backtime" id="time" title="回到历史上的某一天"><i data-ico="history"></i><span id="timeLabel">时间回溯</span><i data-ico="down"></i></button>
+  </div>
+ </div>
+ <div id="chips" aria-label="按领域筛选"></div>
+ </section>
+ <section id="graph" tabindex="0" aria-label="交互时间线，可拖动、滚轮缩放或通过方向键浏览。打开事件索引可访问所有节点">
+   <canvas id="path" aria-hidden="true"></canvas><div id="labels"></div><div id="tip" hidden></div>
+   <div id="zero" hidden><div>这段时间没有匹配的事件</div><button id="clear">显示全部事件</button></div>
+ </section>
+ <section class="lower">
+   <div class="controls">
+    <div class="hints"><span><i data-ico="hand"></i>拖动平移</span><span><i data-ico="wheel"></i>滚轮缩放</span><span><i data-ico="tap"></i>点击节点查看详情</span></div>
+    <div class="zoom">
+    <div class="rack"><button id="less" title="缩小" aria-label="缩小"><i data-ico="minus"></i></button><button id="factor" title="还原全景">1×</button><button id="more" title="放大" aria-label="放大"><i data-ico="plus"></i></button></div>
+    <button id="fit" title="显示整个时间范围"><i data-ico="fit"></i><span>全景</span></button>
+    <button id="now" title="放大时间线末端的已收录事件"><i data-ico="target"></i>最新收录</button>
+    </div>
+   </div>
+   <div id="overview" aria-label="时间范围导航，拖动两端调整范围">
+    <canvas id="mini"></canvas>
+    <div id="window"><b class="handle" id="start"></b><b class="handle" id="end"></b></div>
+    <div id="ticks"></div>
+   </div>
+ </section>
+</main>
+<div id="tray" hidden><div class="shade"></div><section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"></section></div>
+<div id="toast" role="status"></div>
+<noscript>请开启 JavaScript 浏览本时间线。</noscript>
+</body>
+</html>
