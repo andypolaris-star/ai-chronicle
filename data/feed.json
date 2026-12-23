@@ -1,13 +1,13 @@
 {
-  "checked": "2026-12-23T02:49:16+00:00",
-  "lastOK": "2026-12-23T02:49:16+00:00",
+  "checked": "2026-12-23T03:02:40+00:00",
+  "lastOK": "2026-12-23T03:02:40+00:00",
   "sources": [
     {
       "key": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -15,7 +15,7 @@
       "name": "Anthropic",
       "url": "https://www.anthropic.com/news",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -23,7 +23,7 @@
       "name": "Anthropic 研究",
       "url": "https://www.anthropic.com/research",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -31,7 +31,7 @@
       "name": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "name": "Google AI",
       "url": "https://blog.google/technology/ai/rss/",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -47,7 +47,7 @@
       "name": "Gemini",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -55,7 +55,7 @@
       "name": "DeepSeek",
       "url": "https://api-docs.deepseek.com/updates/",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -63,7 +63,7 @@
       "name": "Hugging Face",
       "url": "https://huggingface.co/blog/feed.xml",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -71,7 +71,7 @@
       "name": "通义千问",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "name": "Kimi",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -87,7 +87,7 @@
       "name": "智谱",
       "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     },
     {
@@ -95,7 +95,7 @@
       "name": "arXiv · AI",
       "url": "https://rss.arxiv.org/rss/cs.AI",
       "ok": true,
-      "lastOK": "2026-12-23T02:49:16+00:00",
+      "lastOK": "2026-12-23T03:02:40+00:00",
       "error": null
     }
   ],
