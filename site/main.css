@@ -98,5 +98,11 @@ main{height:calc(100dvh - var(--head));display:flex;flex-direction:column}
  .newsPanel .bar{padding-block:12px max(12px,env(safe-area-inset-bottom))}
 }
 @media(max-width:365px){.brand img{display:none}.newsOps{gap:7px}.newsOps button[data-copy] i{display:none}.feedHealth summary{font-size:11px}}
+@media(max-width:385px){
+ #period{font-size:8vw}
+ #period.tight{font-size:5.35vw}
+ #period span{width:.65em;margin-inline:.16em}
+ .newsFilters input::placeholder{font-size:12px}
+}
 @media(max-height:500px){.newsPanel .phead{padding-block:4px}.newsTabs{margin-bottom:4px}.newsTools{padding-bottom:5px}.newsPanel .bar{padding-block:6px}.newsFilters .input,.newsFilters select{height:34px}}
 
