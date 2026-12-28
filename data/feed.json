@@ -1,13 +1,13 @@
 {
-  "checked": "2026-12-28T07:05:43+00:00",
-  "lastOK": "2026-12-28T07:05:43+00:00",
+  "checked": "2026-12-28T19:16:57+00:00",
+  "lastOK": "2026-12-28T19:16:57+00:00",
   "sources": [
     {
       "key": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -15,7 +15,7 @@
       "name": "Anthropic",
       "url": "https://www.anthropic.com/news",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -23,7 +23,7 @@
       "name": "Anthropic 研究",
       "url": "https://www.anthropic.com/research",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -31,7 +31,7 @@
       "name": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "name": "Google AI",
       "url": "https://blog.google/technology/ai/rss/",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -47,7 +47,7 @@
       "name": "Gemini",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -55,7 +55,7 @@
       "name": "DeepSeek",
       "url": "https://api-docs.deepseek.com/updates/",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -63,7 +63,7 @@
       "name": "Hugging Face",
       "url": "https://huggingface.co/blog/feed.xml",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -71,7 +71,7 @@
       "name": "通义千问",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "name": "Kimi",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -87,7 +87,7 @@
       "name": "智谱",
       "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-28T07:05:43+00:00",
+      "lastOK": "2026-12-28T19:16:57+00:00",
       "error": null
     },
     {
@@ -100,6 +100,18 @@
     }
   ],
   "items": [
+    {
+      "id": "2962f1a0774c",
+      "date": "2026-12-28",
+      "field": "综合",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "by": "Google AI",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "summary": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
+      "channel": "google",
+      "source": "Google AI",
+      "kind": "机构发布"
+    },
     {
       "id": "626a9cf1fa76",
       "date": "2026-12-27",
@@ -2633,18 +2645,6 @@
       "kind": "机构发布"
     },
     {
-      "id": "4346a676d698",
-      "date": "2026-12-03",
-      "field": "模型",
-      "title": "Introducing mid-conversation instructions in the Gemini API",
-      "by": "Google AI",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-      "summary": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
-      "channel": "google",
-      "source": "Google AI",
-      "kind": "机构发布"
-    },
-    {
       "id": "b609acd62fea",
       "date": "2026-12-03",
       "field": "综合",
@@ -2667,6 +2667,18 @@
       "channel": "Qwen",
       "source": "通义千问",
       "kind": "模型仓库"
+    },
+    {
+      "id": "4346a676d698",
+      "date": "2026-12-03",
+      "field": "模型",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "by": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "summary": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
+      "channel": "google",
+      "source": "Google AI",
+      "kind": "机构发布"
     },
     {
       "id": "4c2c7dfad467",
