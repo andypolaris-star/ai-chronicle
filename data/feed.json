@@ -1,13 +1,13 @@
 {
-  "checked": "2026-12-29T12:54:03+00:00",
-  "lastOK": "2026-12-29T12:54:03+00:00",
+  "checked": "2026-12-29T22:17:13+00:00",
+  "lastOK": "2026-12-29T22:17:13+00:00",
   "sources": [
     {
       "key": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -15,7 +15,7 @@
       "name": "Anthropic",
       "url": "https://www.anthropic.com/news",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -23,7 +23,7 @@
       "name": "Anthropic 研究",
       "url": "https://www.anthropic.com/research",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -31,7 +31,7 @@
       "name": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "name": "Google AI",
       "url": "https://blog.google/technology/ai/rss/",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -47,7 +47,7 @@
       "name": "Gemini",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -55,7 +55,7 @@
       "name": "DeepSeek",
       "url": "https://api-docs.deepseek.com/updates/",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -63,7 +63,7 @@
       "name": "Hugging Face",
       "url": "https://huggingface.co/blog/feed.xml",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -71,7 +71,7 @@
       "name": "通义千问",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "name": "Kimi",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -87,7 +87,7 @@
       "name": "智谱",
       "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     },
     {
@@ -95,11 +95,35 @@
       "name": "arXiv · AI",
       "url": "https://rss.arxiv.org/rss/cs.AI",
       "ok": true,
-      "lastOK": "2026-12-29T12:54:03+00:00",
+      "lastOK": "2026-12-29T22:17:13+00:00",
       "error": null
     }
   ],
   "items": [
+    {
+      "id": "cfa353ab78cf",
+      "date": "2026-12-29",
+      "field": "模型",
+      "title": "60 of our biggest announcements in 2026",
+      "by": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "summary": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
+      "channel": "google",
+      "source": "Google AI",
+      "kind": "机构发布"
+    },
+    {
+      "id": "e69ef195ac7c",
+      "date": "2026-12-29",
+      "field": "综合",
+      "title": "The latest AI news we announced in December 2026",
+      "by": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "summary": "Here are Google’s latest AI updates from December 2026",
+      "channel": "google",
+      "source": "Google AI",
+      "kind": "机构发布"
+    },
     {
       "id": "a830460ab6af",
       "date": "2026-12-29",
@@ -2597,18 +2621,6 @@
       "kind": "机构发布"
     },
     {
-      "id": "dd8cfd0a4d0e",
-      "date": "2026-12-08",
-      "field": "多模态",
-      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
-      "by": "Google AI",
-      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
-      "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.",
-      "channel": "google",
-      "source": "Google AI",
-      "kind": "机构发布"
-    },
-    {
       "id": "78a590fe7d64",
       "date": "2026-12-08",
       "field": "多模态",
@@ -2633,6 +2645,18 @@
       "kind": "机构发布"
     },
     {
+      "id": "dd8cfd0a4d0e",
+      "date": "2026-12-08",
+      "field": "多模态",
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "by": "Google AI",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.",
+      "channel": "google",
+      "source": "Google AI",
+      "kind": "机构发布"
+    },
+    {
       "id": "3195e21e91f7",
       "date": "2026-12-07",
       "field": "科学",
@@ -2649,11 +2673,11 @@
       "date": "2026-12-07",
       "field": "综合",
       "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
-      "by": "Google AI",
+      "by": "Gemini",
       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
       "summary": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
-      "channel": "google",
-      "source": "Google AI",
+      "channel": "gemini",
+      "source": "Gemini",
       "kind": "机构发布"
     },
     {
@@ -3257,18 +3281,6 @@
       "kind": "模型更新"
     },
     {
-      "id": "d6d23163b98d",
-      "date": "2026-11-12",
-      "field": "模型",
-      "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
-      "by": "Gemini",
-      "url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/",
-      "summary": "We are bringing Gemini 4 Hydrogen to Google Search globally to provide you with more helpful, visual, and intuitive responses.",
-      "channel": "gemini",
-      "source": "Gemini",
-      "kind": "机构发布"
-    },
-    {
       "id": "84ec87286cb3",
       "date": "2026-11-12",
       "field": "模型",
@@ -3290,6 +3302,18 @@
       "summary": "",
       "channel": "hf",
       "source": "Hugging Face",
+      "kind": "机构发布"
+    },
+    {
+      "id": "d6d23163b98d",
+      "date": "2026-11-12",
+      "field": "模型",
+      "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
+      "by": "Gemini",
+      "url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/",
+      "summary": "We are bringing Gemini 4 Hydrogen to Google Search globally to provide you with more helpful, visual, and intuitive responses.",
+      "channel": "gemini",
+      "source": "Gemini",
       "kind": "机构发布"
     },
     {
