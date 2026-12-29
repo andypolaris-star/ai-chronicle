@@ -1,13 +1,13 @@
 {
-  "checked": "2026-12-29T03:05:39+00:00",
-  "lastOK": "2026-12-29T03:05:39+00:00",
+  "checked": "2026-12-29T12:54:03+00:00",
+  "lastOK": "2026-12-29T12:54:03+00:00",
   "sources": [
     {
       "key": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -15,7 +15,7 @@
       "name": "Anthropic",
       "url": "https://www.anthropic.com/news",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -23,7 +23,7 @@
       "name": "Anthropic 研究",
       "url": "https://www.anthropic.com/research",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -31,7 +31,7 @@
       "name": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "name": "Google AI",
       "url": "https://blog.google/technology/ai/rss/",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -47,7 +47,7 @@
       "name": "Gemini",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -55,7 +55,7 @@
       "name": "DeepSeek",
       "url": "https://api-docs.deepseek.com/updates/",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -63,7 +63,7 @@
       "name": "Hugging Face",
       "url": "https://huggingface.co/blog/feed.xml",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -71,7 +71,7 @@
       "name": "通义千问",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "name": "Kimi",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
@@ -87,19 +87,271 @@
       "name": "智谱",
       "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&limit=10",
       "ok": true,
-      "lastOK": "2026-12-29T03:05:39+00:00",
+      "lastOK": "2026-12-29T12:54:03+00:00",
       "error": null
     },
     {
       "key": "papers",
       "name": "arXiv · AI",
       "url": "https://rss.arxiv.org/rss/cs.AI",
-      "ok": false,
-      "lastOK": "2026-12-26T00:20:08+00:00",
-      "error": "ValueError"
+      "ok": true,
+      "lastOK": "2026-12-29T12:54:03+00:00",
+      "error": null
     }
   ],
   "items": [
+    {
+      "id": "a830460ab6af",
+      "date": "2026-12-29",
+      "field": "数学",
+      "title": "An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel",
+      "by": "Yue Zhang",
+      "url": "https://arxiv.org/abs/2612.41536",
+      "summary": "We present a rigorous proof of the cyclic inequality (x+y)/(4+yz) + (y+z)/(4+xz) + (x+z)/(4+xy) >= 3/2 for nonnegative reals x, y, z satisfying x^2+y^2+z^2=12. The proof uses a constrained Positivstellensatz certificate after norm…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "f9dc7e1c0354",
+      "date": "2026-12-29",
+      "field": "科学",
+      "title": "AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health",
+      "by": "Biplav Srivastava 等",
+      "url": "https://arxiv.org/abs/2612.41541",
+      "summary": "In this blue sky paper, we identify challenges and opportunities for AI researchers to make a significant impact in healthcare with Yoga - a globally recognized practice that combines postures, breathing, and meditation for…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "79f94a88975c",
+      "date": "2026-12-29",
+      "field": "模型",
+      "title": "Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework",
+      "by": "Elmira Ahmadinedamani 等",
+      "url": "https://arxiv.org/abs/2612.41563",
+      "summary": "Background: Systematic literature screening is labor-intensive. Although large language models (LLMs) show potential for automating screening, ensemble strategies across multiple prompts and LLMs remain underexplored. Objective: T…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "71f9ee034e94",
+      "date": "2026-12-29",
+      "field": "多模态",
+      "title": "CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner's Guide to On-Device Inference Without a GPU",
+      "by": "Ayush Vyas 等",
+      "url": "https://arxiv.org/abs/2612.41603",
+      "summary": "Mobile and embedded CPUs are now fast enough to run voice activity detection, speech recognition, speaker verification, and small language models in real time, without a GPU or NPU delegate. This guide collects the…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "fcf2f6358d0f",
+      "date": "2026-12-29",
+      "field": "编程",
+      "title": "AfterSWE: What Coding Agents Leave Behind",
+      "by": "Xingdi Yuan 等",
+      "url": "https://arxiv.org/abs/2612.41689",
+      "summary": "A coding agent asked to make a list easier to search might add a filter, change the default sort order, or do both. While all three approaches could pass the tests, they may add…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "dc6c7af1d21c",
+      "date": "2026-12-29",
+      "field": "理论",
+      "title": "Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels",
+      "by": "InfynAI Kanon Team",
+      "url": "https://arxiv.org/abs/2612.41831",
+      "summary": "Vendor kernel libraries for emerging AI accelerators struggle to keep pace with evolving LLM architectures. Across eight open-weight LLMs and VLMs on two Ascend NPU generations, 51% to 61% of device compute time falls…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "1d45f297c8d1",
+      "date": "2026-12-29",
+      "field": "机器人",
+      "title": "From Trial Counts to Evidence: Effective Sample Sizes and a Reporting Standard for Real-Robot VLA Benchmarks",
+      "by": "Zimo Li (Guangdong Technion - Israel Institute of Technology)",
+      "url": "https://arxiv.org/abs/2612.41997",
+      "summary": "A robot benchmark reports a number of trials, and the reader supplies a binomial standard error. PhAIL v1.0 makes that inference checkable: four vision-language-action policies, four objects, one blind randomised protocol, with pe…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "ad1f8584eb3c",
+      "date": "2026-12-29",
+      "field": "数学",
+      "title": "Same Math, Different Paths? How Training Data Shapes Reasoning",
+      "by": "Xinshuai Guo 等",
+      "url": "https://arxiv.org/abs/2612.41943",
+      "summary": "Reinforcement learning (RL) has substantially advanced the mathematical reasoning capabilities of Large Language Models (LLMs). However, how the domain composition of training data shapes target-capability amplification remains un…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "e8fe47ca2e25",
+      "date": "2026-12-29",
+      "field": "科学",
+      "title": "PhyloBandits: Contextual Bandits with Action-Dependent Support for Evidence-Adaptive Phylogenetic Inference",
+      "by": "Yang Song (University of Copenhagen) 等",
+      "url": "https://arxiv.org/abs/2612.41627",
+      "summary": "Many scientific systems must choose what evidence to acquire before making a prediction. Most contextual-bandit and tool-routing methods compare candidate actions through a common task-level reward, which is insufficient when an a…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "051f6bdf1f2c",
+      "date": "2026-12-29",
+      "field": "模型",
+      "title": "Right Format, Wrong Value: Diagnosing Argument Failures in LLM Tool Use",
+      "by": "Akiharu Esashi 等",
+      "url": "https://arxiv.org/abs/2612.41743",
+      "summary": "Large language models use tools to turn language into action, but choosing the right tool does not guarantee the right action. A tool call can execute successfully yet fail to fulfill the user's request…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "60288d0ea655",
+      "date": "2026-12-29",
+      "field": "多模态",
+      "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
+      "by": "Furkan Yilmaz 等",
+      "url": "https://arxiv.org/abs/2612.41708",
+      "summary": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Metrics based on edit distance average these errors out…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "94034aa0b843",
+      "date": "2026-12-29",
+      "field": "编程",
+      "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
+      "by": "Jianxing Liu 等",
+      "url": "https://arxiv.org/abs/2612.42483",
+      "summary": "Large language model (LLM) agents fall short in group workflows because single-user designs overlook distributed knowledge, diverging goals, and asymmetric decision authority. Team agents use one or more software agents to help in…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "143aed72b0f3",
+      "date": "2026-12-29",
+      "field": "理论",
+      "title": "Dr. Scout: Teaching Self-Evolving Search Agents Where to Search Next",
+      "by": "Zhongan Wang 等",
+      "url": "https://arxiv.org/abs/2612.42089",
+      "summary": "Self-evolving search agents generate their own training questions and often use a solver's failures to decide what to ask, but seldom to teach it where to search next. We introduce Dr. Scout, a self-evolving…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "417e6c1abac4",
+      "date": "2026-12-29",
+      "field": "机器人",
+      "title": "Curvature-Aware Federated Edge Fine-Tuning: An Adaptive Sparse Framework with Fisher Information for Wireless Embodied Agents",
+      "by": "Lin Li 等",
+      "url": "https://arxiv.org/abs/2612.42494",
+      "summary": "Deploying large foundation models in embodied federated edge networks faces a dual bottleneck: the uplink volume of parameter-efficient fine-tuning exceeds the capacity of bandwidth-constrained wireless links; conventional magnitu…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "eecb8b0617a5",
+      "date": "2026-12-29",
+      "field": "数学",
+      "title": "How Much Review Is Left for the Teacher? Checkable Rules for Small Offline Models That Adapt Reading and Math Materials",
+      "by": "Jack Liu 等",
+      "url": "https://arxiv.org/abs/2612.42486",
+      "summary": "Agentic AI tools could help K-12 teachers adapt reading passages and math word problems for learners with dyslexia and dyscalculia. In low-resource schools, such a tool may have to run offline on a shared…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "cc964a67b61b",
+      "date": "2026-12-29",
+      "field": "科学",
+      "title": "Energy-Based Models: A Tutorial from Hopfield Networks to Joint-Embedding Predictive Architectures",
+      "by": "Md Mehedi Hasan 等",
+      "url": "https://arxiv.org/abs/2612.41656",
+      "summary": "An energy-based model assigns a scalar energy to every configuration, with low energy for plausible ones. Energies can rank configurations and guide a search, and exponentiating and normalizing an energy gives probabilities, altho…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "63b901e577d5",
+      "date": "2026-12-29",
+      "field": "模型",
+      "title": "CacheWhisper: Efficient Latent Communication for Multi-LLM Collaboration via Cache Sketch Sharing",
+      "by": "Yibin Wang 等",
+      "url": "https://arxiv.org/abs/2612.41954",
+      "summary": "Multi-LLM collaboration has emerged as a promising paradigm for solving complex tasks with complementary model capabilities. Existing collaborative systems predominantly rely on text-based communication, which suffers from decodin…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "039fd13e8d17",
+      "date": "2026-12-29",
+      "field": "多模态",
+      "title": "APUS-Reflex4-10M: A Unified Foundation Architecture for Zero-CoT Multimodal Decision Modeling at 10M-Token Scale",
+      "by": "Yipeng Cheng 等",
+      "url": "https://arxiv.org/abs/2612.41873",
+      "summary": "Autonomous agents face three structural barriers under monolithic serving: (i) generation-decision interference when fine-tuning a generalist backbone on structured decisions; (ii) chain-of-thought (CoT) tail latency and overthink…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "fdba5b10328d",
+      "date": "2026-12-29",
+      "field": "编程",
+      "title": "FudeScript: A Drawing Language for AI Agents with Programmable and Shareable Brushes",
+      "by": "Ko Fujimura",
+      "url": "https://arxiv.org/abs/2612.42543",
+      "summary": "AI agents draw by writing code, usually in languages made for people, such as SVG or p5.js. Such programs give little direct support for natural-looking marks, or for passing a drawing tool that one…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "5f3836a8cfb4",
+      "date": "2026-12-29",
+      "field": "理论",
+      "title": "Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning",
+      "by": "Yi Ge 等",
+      "url": "https://arxiv.org/abs/2612.42406",
+      "summary": "Humans reason about space by abstracting a scene into a mental model, forming conjectures within it, and building on what has worked before. Existing spatial agents, by contrast, answer each question with a pre-composed…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
+    {
+      "id": "6308fdbee46b",
+      "date": "2026-12-29",
+      "field": "机器人",
+      "title": "BIRD: On-Policy Reasoning Distillation for Efficient Embodied AI",
+      "by": "Alessandro Sestini 等",
+      "url": "https://arxiv.org/abs/2612.42716",
+      "summary": "Large Language Models (LLMs) have demonstrated strong reasoning capabilities that raise hopes for their use for embodied AI. However, their computational cost limits real-time, on-device deployment. Smaller models provide efficien…",
+      "channel": "papers",
+      "source": "arXiv · AI",
+      "kind": "预印本"
+    },
     {
       "id": "2962f1a0774c",
       "date": "2026-12-28",
@@ -1068,186 +1320,6 @@
       "by": "Sicheng Zhao",
       "url": "https://arxiv.org/abs/2612.31832",
       "summary": "Large language model (LLM) agents can now write GPU kernels that beat vendor libraries on isolated benchmarks, but a kernel that is faster in its harness is not necessarily faster inside a serving engine…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "276fe51902af",
-      "date": "2026-12-22",
-      "field": "数学",
-      "title": "R2GSkills: Circuit Dataset Construction Harness with Repair Knowledge",
-      "by": "Shan Shen 等",
-      "url": "https://arxiv.org/abs/2612.32188",
-      "summary": "Learning from circuit layouts requires diverse datasets that preserve spatial geometry and circuit connectivity. Existing datasets and EDA agents address complementary stages, but corpus expansion still requires repeated source qu…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "1cde9ce9fe81",
-      "date": "2026-12-22",
-      "field": "科学",
-      "title": "Knowing When to Ask: Multi-LLM Disagreement for Biomedical Mapping Review",
-      "by": "Hussein Aderinko 等",
-      "url": "https://arxiv.org/abs/2612.31608",
-      "summary": "Assessing the quality of concept mappings to the Observational Medical Outcomes Partnership (OMOP) Common Data Model using the five mapping-relation categories of the Simple Standard for Sharing Ontological Mappings (SSSOM) requir…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "3a4afcaaf684",
-      "date": "2026-12-22",
-      "field": "模型",
-      "title": "Pirates of America: A Simulated Environment for Evaluating Agentic Systems in Conflict Scenarios",
-      "by": "Joseph Killian Jr. 等",
-      "url": "https://arxiv.org/abs/2612.31562",
-      "summary": "Evaluating LLM-based agents in conflict settings requires environments that can simulate adversarial dynamics and imperfect information, as well as frameworks that stress test not just the backbone models but also the harnesses th…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "b3a7eaa8c69d",
-      "date": "2026-12-22",
-      "field": "多模态",
-      "title": "Learning Transferable Interaction Capabilities in Omni-modal LLMs",
-      "by": "Xingrui Wang 等",
-      "url": "https://arxiv.org/abs/2612.31986",
-      "summary": "Omni-modal large language models (Omni-LLMs) integrate vision, audio, and text for a joint understanding of multimodal content. However, multimodal understanding capabilities do not necessarily transfer to multimodal interaction…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "88a607806a25",
-      "date": "2026-12-22",
-      "field": "理论",
-      "title": "Reinforcement Learning for AI Agents with Frozen LLMs",
-      "by": "Pranshu Chaurasia 等",
-      "url": "https://arxiv.org/abs/2612.31743",
-      "summary": "The growing use of large language model (LLM) based agents in practical applications has created a need for optimization methods that improve performance without expensive finetuning or access to model weights. Although reinforcem…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "7031ad91b9d6",
-      "date": "2026-12-22",
-      "field": "机器人",
-      "title": "Tesseract Mindflow: Synthaesthetic Robotic Painting via Shared Autonomy to Restore Creative Agency for Diverse Abilities",
-      "by": "Justin Baird 等",
-      "url": "https://arxiv.org/abs/2612.31897",
-      "summary": "Brain-robot interfaces (BRIs) for persons with severe motor impairments have historically been constrained by the mismatch between the high-dimensional control requirements of robotic systems and the low-bandwidth signals obtainab…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "7e6b3dd54dee",
-      "date": "2026-12-22",
-      "field": "编程",
-      "title": "Runtime Intervention for Reliable Coding Agents",
-      "by": "Zhonghao Jiang 等",
-      "url": "https://arxiv.org/abs/2612.32257",
-      "summary": "Large language model-based coding agents resolve repository-level software engineering tasks through long-horizon autonomous execution. During such executions, they are prone to process defects that undermine both task resolution…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "d51c93ef5cf9",
-      "date": "2026-12-22",
-      "field": "数学",
-      "title": "Topology Is All You Need in Latent Spaces: Exact Predictive Shape from Hamiltonian Rollouts to Zeta Arithmetic",
-      "by": "Teerth Sharma 等",
-      "url": "https://arxiv.org/abs/2612.32411",
-      "summary": "A predictor can get every observed future right and still forget which way the system moved. We show this for a sampled Hamiltonian rotor, then ask what a latent state must keep to answer…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "ec131a1f9ae8",
-      "date": "2026-12-22",
-      "field": "科学",
-      "title": "Abstain When Reasoning Runs Long: Token-Budget Gating and Its Harm-Dependent Limits in Medical Question Answering",
-      "by": "Vincenzo Venerito 等",
-      "url": "https://arxiv.org/abs/2612.31769",
-      "summary": "Reasoning language models frequently overcommit to wrong answers and spend more reasoning tokens before errors than before correct responses. We evaluated a serving-time gate that monitors token IDs mid-stream and abstains once re…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "92ae8034fae6",
-      "date": "2026-12-22",
-      "field": "模型",
-      "title": "Diana: Calibrating the Per-Token Null for Membership Inference on Fine-Tuned LLMs",
-      "by": "Yuetian Chen 等",
-      "url": "https://arxiv.org/abs/2612.31696",
-      "summary": "Membership inference attacks on language models detect whether a specific text was included in the training data. Fine-tuning on a domain complicates this task: an increase in a token's log-probability over the pre-trained model…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "99f0601838e2",
-      "date": "2026-12-22",
-      "field": "多模态",
-      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
-      "by": "Chengxiang Huang 等",
-      "url": "https://arxiv.org/abs/2612.32044",
-      "summary": "Multimodal Large Language Models (MLLMs) trained on sequential tasks suffer from catastrophic forgetting. We study this problem in LoRA-based multimodal continual instruction tuning. By analyzing the diagonal Fisher information of…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "93f92c5d7bb3",
-      "date": "2026-12-22",
-      "field": "理论",
-      "title": "Recursive Self-Deterioration: When Coupled Learning Mechanisms Undermine Self-Improvement",
-      "by": "Xinyi Liu 等",
-      "url": "https://arxiv.org/abs/2612.31822",
-      "summary": "Self-improving AI systems increasingly learn from their own outputs through several feedback mechanisms at once, such as artifacts that later rounds reuse and tasks the learner selects for itself. These mechanisms are usually buil…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "eb28ea494c73",
-      "date": "2026-12-22",
-      "field": "机器人",
-      "title": "VibeArena: Self-Evolving Executable Worlds for Embodied Agents",
-      "by": "Dongli Wu 等",
-      "url": "https://arxiv.org/abs/2612.32424",
-      "summary": "We present VibeArena, which builds executable 3D worlds in code and improves construction knowledge and agent harness policies using construction and execution experience. The challenge is to reuse successful builds and repairs wh…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "30154240496f",
-      "date": "2026-12-22",
-      "field": "编程",
-      "title": "MiaodaBench: Benchmarking End-to-End Application Construction",
-      "by": "Daxiang Dong 等",
-      "url": "https://arxiv.org/abs/2612.32326",
-      "summary": "Coding agents increasingly build complete applications from natural-language prompts, yet existing benchmarks evaluate function synthesis, repository issue fixing, or single-page web generation under holistic preference, leaving e…",
-      "channel": "papers",
-      "source": "arXiv · AI",
-      "kind": "预印本"
-    },
-    {
-      "id": "8386c3cf4933",
-      "date": "2026-12-22",
-      "field": "数学",
-      "title": "The Behavioral Fingerprint: A Meta Universal Approximation Theorem",
-      "by": "Maximus Powers",
-      "url": "https://arxiv.org/abs/2612.32444",
-      "summary": "Neural networks learn geometric representations of data. Can this relationship be reversed? Can the activations elicited by data of known structure organize neural networks into a shared weight space across architectures and modal…",
       "channel": "papers",
       "source": "arXiv · AI",
       "kind": "预印本"
