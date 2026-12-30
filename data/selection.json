@@ -899,6 +899,90 @@
       "url": "https://www.ithome.com/1/047/889.htm",
       "rank": 7,
       "art": 7
+    },
+    "6974b0c729ac": {
+      "id": "n6974b0c729ac",
+      "title": "OpenAI 公布数域上完整 BSD 公式证明稿",
+      "by": "OpenAI",
+      "date": "2026-12-25",
+      "field": "数学",
+      "summary": "12 月 19 日的结果讨论了有理数域上椭圆曲线的秩。这次的 8 篇手稿把范围扩大到任意数域上的阿贝尔簇，并给出 L 函数在 1 处展开的首个非零系数公式。此前收录的整体函数域版本属于另一种情形。",
+      "source": "OpenAI · 第 387 组研究说明",
+      "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/387.md",
+      "rank": 7,
+      "art": 9
+    },
+    "03065ba63c12": {
+      "id": "n03065ba63c12",
+      "title": "匿名项目提出朗兰兹互反律的形式化证明",
+      "by": "constantterm（匿名）",
+      "date": "2026-12-27",
+      "field": "数学",
+      "summary": "仓库发布逾 1,816 万行 Lean 代码，声称证明数域上一般线性群 GLₙ 的朗兰兹互反律，并涉及大黎曼猜想、拉马努金猜想和塞尔伯格猜想。作者身份及 AI 参与情况尚未确认，收录此项是为了追踪公开核验。",
+      "source": "GitHub · 匿名项目原文",
+      "url": "https://github.com/constantterm/gln",
+      "rank": 4,
+      "art": 9
+    },
+    "e2856246bea6": {
+      "id": "ne2856246bea6",
+      "title": "椭圆曲线 L 函数的黎曼假设再次通过检查",
+      "by": "Andrew Sutherland（MIT）",
+      "date": "2026-12-27",
+      "field": "数学",
+      "summary": "此前已有相关复核。这次 MIT 的独立检查直接采用 OpenAI 新一批证明的原始版本，8 项检查均通过。命题针对有理数域上椭圆曲线的完备 L 函数，按这里使用的归一化，其零点实部为 1。 这里的检查针对所列 Lean 命题。",
+      "source": "OpenAI · 形式化命题原文",
+      "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/EllipticCurveRiemannHypothesis.lean",
+      "rank": 4,
+      "art": 9
+    },
+    "fac6669da5ae": {
+      "id": "nfac6669da5ae",
+      "title": "佐藤–泰特等分布命题通过独立形式化检查",
+      "by": "Andrew Sutherland（MIT）",
+      "date": "2026-12-29",
+      "field": "数学",
+      "summary": "把同一个数论对象放到不同素数下观察，得到的统计量如何分布？OpenAI 提交的 Sato–Tate 命题覆盖数域上的阿贝尔簇。应用作者补丁后，8 项检查均通过。 这里的检查针对所列 Lean 命题。",
+      "source": "OpenAI · 形式化命题原文",
+      "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/SatoTate.lean",
+      "rank": 4,
+      "art": 9
+    },
+    "6b8f094ba44b": {
+      "id": "n6b8f094ba44b",
+      "title": "等变 BSD 秩公式通过独立形式化检查",
+      "by": "Andrew Sutherland（MIT）",
+      "date": "2026-12-29",
+      "field": "数学",
+      "summary": "把对称性考虑在内，可以把秩分成不同部分。这个版本的命题把扭曲 L 函数在 1 处的消失阶，与相应对称类型出现的次数联系起来。应用作者补丁后，8 项检查均通过。 这里的检查针对所列 Lean 命题。",
+      "source": "OpenAI · 形式化命题原文",
+      "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/EquivariantBSDRank.lean",
+      "rank": 4,
+      "art": 9
+    },
+    "068b0139fa7d": {
+      "id": "n068b0139fa7d",
+      "title": "完整 BSD 及相关命题通过 88 项形式化检查",
+      "by": "Andrew Sutherland（MIT）",
+      "date": "2026-12-29",
+      "field": "数学",
+      "summary": "OpenAI 的 11 组命题各接受 8 项检查，全部通过。两组直接使用公开版本，另九组因原版检查内存不足，采用了作者提供的两个补丁。检查确认代码证明了指定的形式化命题。命题是否准确表达论文中的数学主张，仍需另行审查。",
+      "source": "MIT · 独立形式化检查",
+      "url": "https://math.mit.edu/~drew/full-bsd/",
+      "rank": 7,
+      "art": 9
+    },
+    "2a3b41db617b": {
+      "id": "n2a3b41db617b",
+      "title": "朗兰兹互反律匿名证明的独立核验进展",
+      "by": "Andrew Sutherland（MIT）",
+      "date": "2026-12-29",
+      "field": "数学",
+      "summary": "截至 12 月 29 日 15:31（UTC），8 项检查中 5 项通过，1 项仍在运行，2 项因导出文件过大未给出结论。检查针对作者列出的形式化命题，尚不能据此确认原猜想已经解决。",
+      "source": "MIT · 独立形式化检查",
+      "url": "https://math.mit.edu/~drew/gln/",
+      "rank": 4,
+      "art": 9
     }
   },
   "hidden": []
