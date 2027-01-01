@@ -38,6 +38,22 @@ SOURCES = [
     *[Source(author, name, 'https://huggingface.co/api/models?author=' + author +
              '&sort=createdAt&limit=10', 'models', 16)
       for author,name in [('Qwen','通义千问'),('moonshotai','Kimi'),('zai-org','智谱')]],
+    *[Source(author, name, 'https://huggingface.co/api/models?author='+author+
+             '&sort=createdAt&limit=10','models',16)
+      for author,name in [('tencent','腾讯混元'),('MiniMaxAI','MiniMax')]],
+    Source('oa-math','OpenAI Math','https://github.com/openai/math/commits/main.atom','atom',20),
+    Source('formal','DeepMind · Formal Conjectures','https://github.com/google-deepmind/formal-conjectures/commits/main.atom','atom',10),
+    Source('codex','OpenAI Codex','https://github.com/openai/codex/releases.atom','atom',6),
+    Source('cc','Claude Code','https://github.com/anthropics/claude-code/releases.atom','atom',8),
+    *[Source('mit-'+slug,'MIT · '+label,'https://math.mit.edu/~drew/'+slug+'/','verify',1)
+      for slug,label in [('full-bsd','完整 BSD'),('openai-bsd','BSD 等六项'),('gln','朗兰兹互反律'),
+                         ('erh','扩展黎曼猜想'),('abc-lean','ABC 证明改写'),('beal','比尔猜想')]],
+    Source('mit-index','MIT · 核验目录','https://math.mit.edu/~drew/','index',12),
+    Source('nature','Nature','https://www.nature.com/nature.rss','journal',12),
+    Source('nmi','Nature Machine Intelligence','https://www.nature.com/natmachintell.rss','journal',12),
+    Source('science','Science','https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science','journal',12),
+    *[Source(code, 'arXiv · '+label, 'https://rss.arxiv.org/rss/'+code,'arxiv',21)
+      for code,label in [('math.NT','数论'),('math.AP','偏微分方程'),('physics.comp-ph','计算物理'),('quant-ph','量子物理')]],
     Source('papers', 'arXiv · AI', 'https://rss.arxiv.org/rss/cs.AI', 'arxiv', 90)
 ]
 FIELDS = {'理论':0,'模型':7,'多模态':12,'数学':9,'科学':16,'编程':3,'机器人':10}
@@ -168,6 +184,92 @@ def model_entries(s,body):
         note=s.name+' 的 Hugging Face 仓库建档。'+('任务类型为 '+task+'。' if task else '')+'日期取仓库创建日，正式发布日期请核对模型卡。'
         yield name.split('/',1)[1],'https://huggingface.co/'+name,model.get('createdAt'),note,s.name
 
+
+# These feeds are parsed as data. Never follow URLs found inside a document.
+CROSS_AI = re.compile(r'\b(?:AI|LLMs?|GPT[-\d\w]*|Claude|Gemini|DeepSeek|Lean(?:4)?|machine learning|artificial intelligence|large language models?|foundation models?|neural networks?|deep learning|reinforcement learning|agentic|automated theorem proving|formal proofs?|transformers?|OpenAI|AlphaFold|DeepMind|chatgpt)\b', re.I)
+
+def atom_entries(s,body):
+    root=ET.fromstring(body)
+    entries=[]
+    for e in root.findall('{*}entry'):
+        link=e.find('{*}link')
+        if link is None:
+            continue
+        url=link.get('href','')
+        if not url.startswith(s.url.split('/commits/')[0].split('/releases.atom')[0]+'/'):
+            continue
+        title=clean(e.findtext('{*}title',''))
+        raw=clean(e.findtext('{*}content',''))
+        stamp=e.findtext('{*}updated','')
+        if s.key=='oa-math':
+            match=re.match(r'Merge pull request #(\d+)\b',title)
+            if match:
+                url='https://github.com/openai/math/pull/'+match[1]
+                title=raw.removeprefix(title).strip() or title
+            subject=title
+            note='数学研究仓库更新。手稿、Lean 证明和独立核验需分开查看。'
+            if url.endswith('/pull/12'):
+                note='12 月 31 日批次，涉及无外力三维纳维–斯托克斯方程、宇宙监督、大黎曼猜想等。北京时间 1 月 1 日合入。手稿中的主张仍需核查。'
+            if match and 'manuscripts and lean formalizations' in title.lower():
+                title='OpenAI Math · 新增数学手稿与 Lean 形式化材料 #'+match[1]
+                row=(title,url,stamp,note,s.name)
+                entries.append((row,subject,True))
+                continue
+            note=note if match else brief(raw) or note
+        else:
+            match=None
+            if s.key!='formal':
+                title=s.name+' '+title
+            note=raw
+        entries.append(((title,url,stamp,note,s.name),title,bool(match)))
+    # A merge and its underlying commit usually share the same subject.
+    merged={clean(subject).rstrip('…').strip().lower()[:48] for _,subject,is_merge in entries if is_merge}
+    for row,subject,is_merge in entries:
+        sig=clean(subject).rstrip('…').strip().lower()[:48]
+        if not is_merge and len(sig)>16 and sig in merged:
+            continue
+        yield row
+
+def journal_entries(s,body):
+    for e in ET.fromstring(body).findall('.//{*}item'):
+        note=e.findtext('{*}description') or e.findtext('{*}encoded','')
+        note=re.sub(r'^.*?(?:doi:\S+|Published online: [^;]+;)', '',clean(note))
+        yield e.findtext('{*}title'),e.findtext('{*}link'),e.findtext('{*}date'),note,s.name
+
+def check_entry(s,body):
+    plain=clean(body.decode('utf-8'))
+    m=re.search(r'Page last updated (\d{4}-\d\d-\d\d) (\d\d:\d\d) UTC\.\s*(.{1,265})',plain,re.I)
+    if not m:
+        raise ValueError('缺少核验页时间戳')
+    note=m[3].split('. ')[0]
+    detail=note+'。仅指页面所列形式化命题。'
+    num=re.match(r'All (\d+) checks passed',note,re.I)
+    partial=re.match(r'(\d+) of (\d+) checks passed',note,re.I)
+    if num:
+        detail=num[1]+' 项形式化检查全部通过。'
+        if 'patch' in note.lower():
+            detail+='部分检查使用了补丁，适用范围见原文。'
+    elif partial:
+        unknown=re.search(r'(\d+) gave no verdict',note,re.I)
+        detail=f'{partial[2]} 项检查中有 {partial[1]} 项通过。'
+        if unknown:
+            detail+=unknown[1]+' 项未给出结论。'
+    elif note.startswith('All checks have finished'):
+        detail='检查已结束，逐项结果请查看核验页。'
+    return s.name+' · 核验页更新',s.url,m[1],m[2]+' UTC · '+detail,s.name
+
+def index_entries(s,body):
+    # Discover newly listed projects even before a dedicated monitor is added.
+    text=body.decode('utf8')
+    for line in re.split(r'<br\s*/?>',text,flags=re.I):
+        if not re.search(r'Verification of (?:the )?Lean proofs?',line,re.I):
+            continue
+        stamp=re.search(r'\(([A-Z][a-z]+ \d{1,2}, \d{4})',line)
+        if not stamp:
+            continue
+        for slug,title in re.findall(r'href="([a-z0-9-]+)/?"[^>]*>(.*?)</a>',line,re.S):
+            yield '核验目录 · '+clean(title),s.url+slug+'/',stamp[1],'目录列出检查项目。进度以对应原页为准。',s.name
+
 def parse(s,body,today):
     # Some CDN edges gzip RSS even when the request preferred identity.
     if body.startswith(b'\x1f\x8b'):
@@ -175,7 +277,17 @@ def parse(s,body,today):
             body=source.read(MAX_BYTES+1)
         if len(body)>MAX_BYTES:
             raise ValueError('展开后超出体积限制')
-    if s.fmt in ('rss','arxiv'):
+    if s.fmt in ('rss','arxiv','journal','atom') and (b'<!DOCTYPE' in body.upper() or b'<!ENTITY' in body.upper()):
+        raise ValueError('拒绝 XML 文档类型声明')
+    if s.fmt=='verify':
+        entries=[check_entry(s,body)]
+    elif s.fmt=='index':
+        entries=index_entries(s,body)
+    elif s.fmt=='atom':
+        entries=atom_entries(s,body)
+    elif s.fmt=='journal':
+        entries=journal_entries(s,body)
+    elif s.fmt in ('rss','arxiv'):
         entries=xml_entries(s,body)
     elif s.fmt=='models':
         entries=model_entries(s,body)
@@ -200,18 +312,34 @@ def parse(s,body,today):
         except (ValueError,TypeError,OverflowError):
             continue
         valid+=1
-        if not (today-timedelta(days=DAYS)<=date.fromisoformat(day)<=today):
+        if s.fmt!='verify' and not (today-timedelta(days=DAYS)<=date.fromisoformat(day)<=today):
+            continue
+        cross=s.fmt in ('arxiv','journal') and s.key not in ('papers','nmi')
+        if cross and not CROSS_AI.search(title+' '+clean(note)):
             continue
         note=brief(note)
         paper=s.fmt=='arxiv'
         field=classify(title,note,paper)
         if s.fmt=='models' and field=='综合':
             field='模型'
-        if paper and field in ('理论','模型') and not re.search(
+        kind=topic(title,paper,s.fmt=='models',field)
+        if s.fmt=='journal':
+            kind='期刊动态'
+        if s.fmt=='atom':
+            kind='研究仓库' if s.key in ('oa-math','formal') else '工具版本'
+            field='数学' if kind=='研究仓库' else '编程'
+        if s.fmt in ('verify','index'):
+            kind='独立核验'
+            field='数学'
+        if s.key in ('math.NT','math.AP'):
+            field='数学'
+        elif s.key in ('physics.comp-ph','quant-ph'):
+            field='科学'
+        if not cross and paper and field in ('理论','模型') and not re.search(
             r'foundation models?|frontier|reasoning|large language|llms?|agents?|self.improv',title,re.I):
             continue
         rows.append(dict(id=identity(url),date=day,field=field,title=title,by=clean(by)[:78] or s.name,
-                         url=url,summary=note,channel=s.key,source=s.name,kind=topic(title,paper,s.fmt=='models',field)))
+                         url=url,summary=note,channel=s.key,source=s.name,kind=kind))
     if not valid:
         raise ValueError('未识别到带日期和安全链接的条目')
     if s.fmt=='arxiv':
@@ -240,7 +368,7 @@ def fetch(s):
 def merge(rows,sources=SOURCES):
     seen,labels,out,counts=set(),set(),[],{}
     caps={s.key:s.quota for s in sources}
-    for row in sorted(rows,key=lambda r:r['date'],reverse=True):
+    for row in sorted(rows,key=lambda r:(r['date'],r['channel']=='oa-math',r['kind']=='独立核验'),reverse=True):
         label=re.sub(r'[\W_]+','',row['title'].casefold().replace('&',' and '))
         key=row['channel']
         if row['id'] in seen or (len(label)>8 and label in labels) or counts.get(key,0)>=caps.get(key,0):
@@ -254,6 +382,7 @@ def merge(rows,sources=SOURCES):
 def refresh(old,sources=SOURCES,request=fetch,now=None,retries=1):
     now=now or datetime.now(UTC)
     today=now.date()
+    prior={r['id']:r for r in old.get('items',[])}
     stamp=now.isoformat(timespec='seconds')
     last={status['key']:status for status in old.get('sources',[])}
     def read(s):
@@ -271,15 +400,32 @@ def refresh(old,sources=SOURCES,request=fetch,now=None,retries=1):
             if error:
                 failed.add(s.key)
             print(s.name, '失败 '+error if error else str(len(rows))+' 条',flush=True)
+            prev=last.get(s.key,{})
+            # Observation time, publication date and transport success are distinct.
+            changed=any(any(prior.get(r['id'],{}).get(k)!=r[k] for k in ('title','summary','date')) for r in rows)
+            latest=max((r['date'] for r in rows),default=None)
             states.append(dict(key=s.key,name=s.name,url=s.url,ok=not error,
-                          lastOK=last.get(s.key,{}).get('lastOK') if error else stamp,error=error))
+                          lastOK=prev.get('lastOK') if error else stamp,error=error,
+                          latest=prev.get('latest') if error else latest,
+                          changed=stamp if changed else prev.get('changed'),
+                          matches=None if error else len(rows)))
             new.extend(rows)
     # Never expire failed channels while their most recent data cannot be checked.
     floor=(today-timedelta(days=DAYS)).isoformat()
     cached=[r for r in old.get('items',[]) if r['date']>=floor or r['channel'] in failed]
+    # A dated listing must not replace a monitoring page when that page times out.
+    watched={canonical(s.url) for s in sources if s.fmt=='verify'}
+    new=[r for r in new if r['channel']!='mit-index' or canonical(r['url']) not in watched]
     items=merge(new+cached,sources)
     if not items and old.get('items'):
         items=old['items']
     print('去重后保留',len(items),'条，成功读取',len(states)-len(failed),'/',len(states))
-    return dict(checked=stamp,lastOK=stamp if len(failed)<len(states) else old.get('lastOK'),
+    checks={k:list(v) for k,v in old.get('checks',{}).items()}
+    for r in items:
+        if r['channel'].startswith('mit-') and r['channel']!='mit-index':
+            history=checks.setdefault(r['channel'],[])
+            if not history or (r['date'],r['summary'])!=(history[-1]['date'],history[-1]['summary']):
+                history.append({k:r[k] for k in ('date','summary','url')})
+                del history[:-36]
+    return dict(checks=checks,daily=old.get('daily',[]),seenPublic=old.get('seenPublic',[]),checked=stamp,lastOK=stamp if len(failed)<len(states) else old.get('lastOK'),
                 sources=states,items=items)

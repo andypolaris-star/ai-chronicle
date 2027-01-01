@@ -1,6 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shapes={
+branch:'M8 12H11Q14 12 14 6H17 M11 12Q14 12 14 18H17 M8 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M22 6a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0 M22 18a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0',
+bars:'M3 3V21H22 M8 16V12 M13 16V8 M18 16V4',
 broadcast:'M14 12a2 2 0 1 1-4 0a2 2 0 1 1 4 0M7 7Q2 12 7 17M17 7Q22 12 17 17M4 4Q-3 12 4 20M20 4Q27 12 20 20',
 curve:'M2 18C10 19 7 11 12 12S17 3 22 4 M4 22H22 M2 3V18',
 list:'M9 5H21 M9 12H21 M9 19H21 M3 5H4 M3 12H4 M3 19H4',save:'M6 3H18Q19 3 19 4V21L12 16L5 21V4Q5 3 6 3Z',search:'M17.5 10A7.5 7.5 0 1 1 2.5 10A7.5 7.5 0 1 1 17.5 10 M16 16L22 22',
@@ -434,6 +436,7 @@ map.onpointerup=map.onpointercancel=()=>drag=null;
 
 const tray=$('tray'),panel=$('panel');
 function openPanel(type,heading,body,footer='',tools=''){
+ if(typeof clearStudio==='function')clearStudio();
  if(!mode)focusBefore=document.activeElement;
  mode=type;tipOff();tray.hidden=false;
  document.querySelector('main').inert=true;document.querySelector('header').inert=true;
@@ -443,6 +446,7 @@ function openPanel(type,heading,body,footer='',tools=''){
  $('close').focus({preventScroll:true});
 }
 function closePanel(){
+ if(typeof clearStudio==='function')clearStudio();
  mode='';active=null;backTo=null;tray.hidden=true;panel.innerHTML='';document.querySelector('main').inert=false;document.querySelector('header').inert=false;
  if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});
  else graph.focus({preventScroll:true});requestDraw()
@@ -506,6 +510,7 @@ function detail(e,seq=items){
  let same=records.filter(a=>a.date===e.date&&a!==e&&a.stamp<=asof);
  let rel=records.filter(a=>a.field===e.field&&a!==e&&a.date!==e.date&&a.stamp<=asof).sort((a,b)=>Math.abs(e.x-a.x)-Math.abs(e.x-b.x)).slice(0,3);
  openPanel('detail','事件详情','<div class="heroArt">'+plate(e)+'</div><span class="overline">'+pretty(e.date)+'　/　'+e.field+(majorEvent(e)?'　/　重大事件':'')+'</span><h3>'+esc(e.title)+'</h3><div class="sub">'+esc(e.by)+'</div><p>'+esc(e.summary)+'</p>'+savedLink+(e.local?'<button class="outline fullwidth" id="editEvent">编辑个人事件</button>':'')+(same.length?'<div class="subhead">同期事件</div>'+entries(same):'')+(rel.length?'<div class="subhead">同领域探索</div>'+entries(rel):''),'<button id="before" class="outline" '+(idx<=0?'disabled':'')+'>'+icon('prev')+'上一条</button><button id="loc" class="solid">'+icon('target')+'定位</button><button id="after" class="outline" '+(idx<0||idx>=seq.length-1?'disabled':'')+'>下一条'+icon('next')+'</button>');
+ if(typeof linkStory==='function')linkStory(e);
  if($('back'))$('back').onclick=backTo;
  $('before').onclick=()=>detail(seq[idx-1],seq);
  $('after').onclick=()=>detail(seq[idx+1],seq);
@@ -662,10 +667,10 @@ function sourceList(){
  const {n,total,label,warn}=health();
  const at=checkedAt(bulletin.checked);
  const about=localEdition?'离线版展示打包时的内容。联网后可打开线上版查看更新。':
- '北京时间每 4 小时检查一次。GitHub 可能延后执行，来源异常时保留上次数据。刷新网页可读取最近一次发布。';
+ '计划每 4 小时检查。下列日期分别是最近成功读取和本次匹配材料中最新的来源日期。首次比对后开始记载内容变化。';
  return '<details class="feedHealth"><summary><span class="led '+(warn?'amber':'')+'"></span>'+label+' · '+at+'<span>'+n+'/'+total+' 个来源 '+icon('down')+'</span></summary>'+
- '<div class="healthBody"><p>'+about+'<br>机构动态采用来源日期，模型仓库按创建日，预印本按公告日。保留近 60 天的有限样本，标题和摘要节选保留原文。自动分类可能有误。</p>'+
- bulletin.sources.map(s=>'<div><a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.name)+'</a><span class="'+(s.ok?'passed':'delayed')+'">'+(s.ok?'读取成功':'延迟 · 上次成功 '+checkedAt(s.lastOK))+'</span></div>').join('')+
+ '<div class="healthBody"><p>'+about+'<br>机构按来源日期，模型按建仓日，预印本按公告日，GitHub 和 MIT 核验页按 UTC 更新日。通常保留 60 天的有限样本，固定核验页保留最新状态。</p>'+
+ bulletin.sources.map(s=>'<div><a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.name)+'</a><span class="'+(s.ok?'passed':'delayed')+'">'+(s.ok?'读取成功':'读取延迟')+' · '+(s.lastOK?checkedAt(s.lastOK):'暂无成功记录')+'<small>最近材料　'+(s.latest?fmt(s.latest):'暂无匹配')+(s.changed?'<br>检测到变化　'+checkedAt(s.changed):'')+'</small></span></div>').join('')+
  '<p>采集状态反映来源能否读取。机构公告、模型仓库和预印本均需查看原文判断。公开收录由站长决定。</p></div></details>'
 }
 function sameAddress(a,b){return a.replace(/\/$/,'')===b.replace(/\/$/,'')}
@@ -673,19 +678,23 @@ function feedCard(r){
  const savedRow=records.find(e=>sameAddress(e.url,r.url));
  const note=r.summary?'<p>'+esc(r.summary)+'</p>':'';
  const tag=r.kind==='预印本'?'paper':r.kind==='模型更新'||r.kind==='模型仓库'?'model':'';
- const add=savedRow?'<button data-goto="'+savedRow.id+'">'+icon('check')+(savedRow.local?'在我的时间线':'已公开收录')+'</button>':
+ const topicKey=feedTopic(r);
+ const track=topicKey?'<button class="follow" data-follow="'+topicKey+'">'+icon('branch')+'追踪进度</button>':'';
+ const add=savedRow?'<button data-goto="'+savedRow.id+'">'+icon('check')+(savedRow.local?'在我的时间线':r.kind==='独立核验'&&savedRow.date!==r.date?'关联旧记录':'已公开收录')+'</button>':
  '<button data-personal="'+r.id+'">'+icon('plus')+'个人收录</button>';
  return '<article class="story"><div class="meta"><span class="sourceType '+tag+'">'+esc(r.kind)+'</span><span>'+esc(r.source)+' · '+esc(r.field)+'</span>'+
  '<time datetime="'+esc(r.date)+'">'+fmt(r.date)+'</time></div>'+
  '<h3><a rel="noopener noreferrer" target="_blank" href="'+esc(r.url)+'">'+esc(r.title)+'</a></h3>'+
  (r.kind==='预印本'?'<div class="authors">'+esc(r.by)+'</div>':'')+note+
- '<div class="newsOps"><a rel="noopener noreferrer" target="_blank" href="'+esc(r.url)+'">原文 '+icon('link')+'</a>'+add+
+ '<div class="newsOps"><a rel="noopener noreferrer" target="_blank" href="'+esc(r.url)+'">原文 '+icon('link')+'</a>'+track+add+
  '<button data-copy="'+r.id+'" title="复制编号，用于站长收录" aria-label="复制动态编号 '+r.id+'">'+icon('copy')+'<span>'+r.id+'</span></button></div></article>'
 }
 function filterFeed(items,state){
  const terms=state.q.trim().toLowerCase().split(/\s+/);
  return items.filter(r=>{
    if(state.tab==='papers'&&r.kind!=='预印本'||state.tab==='updates'&&r.kind==='预印本')return false;
+   if(state.tab==='research'&&!['研究仓库','独立核验','期刊动态'].includes(r.kind))return false;
+   if(state.channel&&r.channel!==state.channel)return false;
    if(state.tab==='models'&&!['模型更新','模型仓库'].includes(r.kind))return false;
    if(state.field&&r.field!==state.field)return false;
    const text=[r.title,r.source,r.by,r.summary,r.kind,r.field,r.date,r.id].join(' ').toLowerCase();
@@ -694,10 +703,11 @@ function filterFeed(items,state){
 }
 function showFeed(){
  backTo=null;feedIndicator();
- const tabs=[['updates','机构动态'],['models','模型更新'],['papers','预印本'],['all','全部']];
+ const tabs=[['updates','动态'],['research','科研追踪'],['models','模型'],['papers','预印本'],['all','全部']];
  const tools='<div class="newsTools"><div class="newsTabs">'+tabs.map(([value,name])=>'<button data-topic="'+value+'">'+name+'</button>').join('')+'</div>'+
  '<div class="newsFilters"><label class="input">'+icon('search')+'<input type="search" id="newsQuery" placeholder="搜标题、机构或编号" aria-label="搜索动态"></label>'+
- '<select id="newsField" aria-label="按动态领域筛选"><option value="">全部领域</option>'+fields.slice(1).concat(['综合']).map(s=>'<option>'+s+'</option>').join('')+'</select></div></div>';
+ '<select id="newsField" aria-label="按动态领域筛选"><option value="">全部领域</option>'+fields.slice(1).concat(['综合']).map(s=>'<option>'+s+'</option>').join('')+'</select>'+
+ '<select id="newsChannel" aria-label="筛选来源"><option value="">全部来源</option>'+bulletin.sources.map(s=>'<option value="'+esc(s.key)+'">'+esc(s.name)+'</option>').join('')+'</select></div></div>';
  const footer='<div class="newsFoot"><span id="found" aria-live="polite"></span>'+
  (localEdition?'<a href="https://andypolaris-star.github.io/ai-chronicle/" target="_blank" rel="noopener noreferrer">线上版</a>':
  '<a href="offline.html" download="AI发展史-离线版.html">下载离线版</a>')+
@@ -705,7 +715,9 @@ function showFeed(){
  openPanel('feed','前沿动态',sourceList()+'<div id="newsList"></div>',footer,tools);
  const body=panel.querySelector('.pbody'),list=$('newsList'),query=$('newsQuery'),selector=$('newsField');
  const buttons=panel.querySelectorAll('[data-topic]');
- query.value=viewState.q;selector.value=viewState.field;
+ const channel=$('newsChannel');
+ query.value=viewState.q;selector.value=viewState.field;channel.value=viewState.channel||'';
+ channel.onchange=()=>{viewState.channel=channel.value;viewState.tab='all';render()};
  function render(reset=true){
     if(reset){viewState.scroll=0;viewState.limit=20}
     buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.topic===viewState.tab));
@@ -716,14 +728,15 @@ function showFeed(){
     if(result.length>viewState.limit)list.insertAdjacentHTML('beforeend','<button class="outline fullwidth" id="newsMore">继续浏览 · 还有 '+(result.length-viewState.limit)+' 条</button>');
     body.scrollTop=viewState.scroll;
  }
- buttons.forEach(b=>b.onclick=()=>{viewState.tab=b.dataset.topic;render()});
+ buttons.forEach(b=>b.onclick=()=>{viewState.tab=b.dataset.topic;channel.value=viewState.channel='';render()});
  query.oninput=()=>{viewState.q=query.value;render()};
  selector.onchange=()=>{viewState.field=selector.value;render()};
  list.onclick=async ev=>{
    const b=ev.target.closest('button');if(!b)return;
    viewState.scroll=body.scrollTop;
    if(b.id==='newsMore'){viewState.limit+=20;render(false);return}
-   if(b.id==='newsReset'){viewState.tab='all';selector.value=query.value=viewState.q=viewState.field='';render();return}
+   if(b.dataset.follow){studioTopic(b.dataset.follow);return}
+    if(b.id==='newsReset'){viewState.tab='all';channel.value=viewState.channel='';selector.value=query.value=viewState.q=viewState.field='';render();return}
    if(b.dataset.copy){
       try{await navigator.clipboard.writeText(b.dataset.copy);message('已复制动态编号 '+b.dataset.copy)}
       catch{window.prompt('复制动态编号',b.dataset.copy)}

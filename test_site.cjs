@@ -1,7 +1,7 @@
 // Exercise the site's data and controls without external packages or a browser account.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const read=name=>fs.readFileSync(__dirname+'/site/'+name,'utf8');
-const data=read('events.js'),app=read('app.js'),page=read('index.html');
+const data=read('events.js'),app=read('app.js')+'\n'+read('studio.js'),page=read('index.html');
 assert(!data.toLowerCase().includes('</script'));
 const offline=read('offline.html');
 assert(offline.includes(data)&&offline.includes('data:image/png;base64,'));
@@ -48,8 +48,9 @@ const tests=()=>{
   assert.equal(records.length,initial);
   for(const e of records)assert(Math.abs(year(e.stamp)-fromX(e.x))<1e-5);
   showFeed();assert.equal(mode,'feed');
-  for(const tab of ['updates','models','papers','all']){
+  for(const tab of ['updates','research','models','papers','all']){
     const result=filterFeed(bulletin.items,{tab,field:'',q:''});
+    if(tab==='research')assert(result.every(r=>['研究仓库','独立核验','期刊动态'].includes(r.kind)));
     if(tab==='papers')assert(result.every(r=>r.kind==='预印本'));
     if(tab==='updates')assert(result.every(r=>r.kind!=='预印本'));
     if(tab==='all')assert.equal(result.length,bulletin.items.length);
@@ -60,6 +61,16 @@ const tests=()=>{
     assert(!feedCard({...item,title:'<script>test'}).includes('<script>'));
     assert.equal(filterFeed(bulletin.items,{tab:'all',q:item.id}).length,1)
   }
+  assert.equal(bulletin.items.length,filterFeed(bulletin.items,{q:'',tab:'all'}).length);
+  for(const s of bulletin.sources)assert(filterFeed(bulletin.items,{channel:s.key,tab:'all',q:''}).every(r=>r.channel===s.key));
+  for(const [, , nodes,edges] of Object.values(routes)){
+    for(const n of nodes)assert(!n[0].startsWith('@'));
+    for(const [p,q,k] of edges)assert(nodes[p][1]<nodes[q][1] && relNames[k]);
+  }
+  const y=latestYear(),counts=tally(y);
+  assert.equal(counts.monthly.flat().length,baseEvents.filter(e=>e.date.startsWith(y+'-')).length);
+  assert.equal(counts.majors.length,counts.all.filter(majorEvent).length);
+  for (const t of Object.values(trails))for(const [,,stages]of t.parts)assert(stages.every(p=>!p[1].startsWith('@')));
   console.log('Timeline, trend, local edits, feed views, offline edition OK');
 };
 vm.runInNewContext(data+'\n'+app.replace("window.addEventListener('resize',resize);restore();update();resize();","restore();update();")+'\n('+tests.toString()+')()',ctx)

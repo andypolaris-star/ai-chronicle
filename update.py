@@ -1,6 +1,6 @@
 """Update the cached feed, review a candidate, and build the static site."""
 import argparse
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import json
 import os
@@ -83,6 +83,23 @@ def script_json(obj):
     return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace(
         '\u2028','\\u2028').replace('\u2029','\\u2029')
 
+def snapshot(history,feed,picks,now=None):
+    """One end-of-day measurement in Beijing time. Never reconstruct old coverage."""
+    moment=now or datetime.now(timezone.utc)
+    stamp=moment.astimezone(timezone(timedelta(hours=8))).date().isoformat()
+    events=history+list(picks['approved'].values())
+    point={'day':stamp,'count':len(events),'major':sum(e['rank']>=6 for e in events),
+           'sources':len(feed['sources']),'healthy':sum(s['ok'] for s in feed['sources']),
+           'sample':sum(e['id'] not in picks['hidden'] for e in feed['items'])}
+    ids=set(e['id'] for e in events)
+    seen=set(feed.get('seenPublic',[]))
+    previous=feed.get('daily',[])
+    prior=previous[-1] if previous and previous[-1]['day']==stamp else {'added':0}
+    if seen and prior.get('added') is not None:
+        point['added']=prior['added']+len(ids-seen)
+    feed['seenPublic']=sorted(seen | ids)
+    feed['daily']=([p for p in feed.get('daily',[]) if p['day']<stamp]+[point])[-730:]
+
 def compile_data(history,feed,picks):
     if not history:
         raise ValueError('缺少初版历史数据')
@@ -101,7 +118,13 @@ def compile_data(history,feed,picks):
     for source in feed['sources']:
         if not safe_link(source['url']):
             raise ValueError('来源链接无效')
-    output={**feed,'items':visible}
+    for history_rows in feed.get('checks',{}).values():
+        for item in history_rows:
+            if not safe_link(item['url']):
+                raise ValueError('核验来源无效')
+            date.fromisoformat(item['date'])
+    output={**{k:v for k,v in feed.items() if k!='seenPublic'},'items':visible,'checks':{k:v for k,v in feed.get('checks',{}).items()
+             if v and identity(v[-1]['url']) not in picks['hidden']}}
     return ('const cutoff='+script_json(last)+';\nconst records = '+script_json(events)+
             ';\nconst bulletin='+script_json(output)+';\n')
 
@@ -125,13 +148,15 @@ def main():
         if not any(s['ok'] for s in feed['sources']):
             print('所有来源读取失败，沿用之前的快照，检查网络或订阅源。',file=sys.stderr)
             return 1
+    if args.fetch or args.review:
+        snapshot(history,feed,picks)
     js=compile_data(history,feed,picks)
     write(SITE/'events.js',js)
     if args.offline:
         bundle(SITE,SITE/'offline.html')
     if args.review:
         save('selection.json',picks)
-    if args.fetch:
+    if args.fetch or args.review:
         save('feed.json',feed)
     print('历史',len(history),'新增收录',len(picks['approved']),'动态缓存',len(feed['items']))
     return 0

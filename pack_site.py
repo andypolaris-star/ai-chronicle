@@ -11,6 +11,9 @@ def bundle(dist, path):
     def uri(name, kind="png"):
         return f"data:image/{kind};base64,"+base64.b64encode((dist/name).read_bytes()).decode("ascii")
     page, styles, data, app, license_text = (read(name) for name in ("index.html","main.css","events.js","app.js","LICENSE-data.txt"))
+    styles += '\n'+read('studio.css')
+    app += '\n'+read('studio.js')
+    page = page.replace('<link rel="stylesheet" href="studio.css">','')
     page = page.replace("mark.svg",uri("mark.svg","svg+xml"))
     for i, name in enumerate(("plates.png","instruments.png")):
         styles += '\n.atlas%d{background-image:url("%s")}' % (i,uri(name))
@@ -20,7 +23,7 @@ def bundle(dist, path):
     assert 'LICENSE-data.txt' not in app and '.png' not in app and 'class="plate atlas' in app
     assert '</script' not in (data+app).lower() and '</style' not in styles.lower()
     page = page.replace('<link rel="stylesheet" href="main.css">','<style>\n'+styles+'\n</style>')
-    page = re.sub(r'<script src="(?:app|events)\.js" defer></script>\s*','',page)
+    page = re.sub(r'<script src="(?:app|events|studio)\.js" defer></script>\s*','',page)
     page = page.replace("</body>","<script>\n"+data+"\n</script>\n<script>\n"+app+"\n</script>\n</body>")
     assert page.count("data:image/png;base64,")==2 and page.count('<script>')==2
     assert all(x not in page for x in ('<script src=','href="main.css"','mark.svg','src="http','http://localhost','127.0.0.1'))
