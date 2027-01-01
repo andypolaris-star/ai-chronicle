@@ -35,6 +35,14 @@ const routes={
  language:['语言模型的分岔','一项架构怎样走向多条路线',[
  ['a33',0,1,'序列到序列'],['a38',1,1,'Transformer'],['a42',2,0,'初代 GPT'],['a43',2,2,'BERT'],['a47',3,0,'GPT-3'],['a58',4,0,'ChatGPT'],['a61',3,2,'LLaMA'],['a68',4,2,'Gemini 1.0'],['a73',4,1,'Claude 3']],
  [[0,1,1],[1,2,0],[1,3,0],[2,4,0],[4,5,1],[1,6,0],[1,7,1],[1,8,1]]],
+ foundations:['从人工神经元到对话模型','从早期神经网络回看现代语言模型',[
+ ['a0',0,1,'人工神经元'],['a17',1,0,'反向传播'],['a27',2,0,'深层网络'],['a33',3,1,'序列到序列'],['a38',4,1,'Transformer'],['a42',5,0,'初代 GPT'],['a43',5,2,'BERT'],['a58',6,0,'ChatGPT'],['a68',6,1,'Gemini 1.0'],['a73',6,2,'Claude 3']],
+ [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,0],[4,6,0],[5,7,1],[4,8,1],[4,9,1]]],
+ china:['国产模型的三条路线','对照 DeepSeek、通义千问与 Kimi 的迭代',[
+ ['a80',0,1,'Qwen2.5'],['b4',2,1,'Qwen3'],['b18',3,1,'长流程编程'],['n69748ed58227',4,1,'Qwen4 适配器'],
+ ['a86',0,0,'DeepSeek-V3'],['b0',1,0,'DeepSeek-R1'],['g3',2,0,'DeepSeekMath'],['b17',3,0,'DeepSeek V4'],['c11',4,0,'V4.1 Flash'],
+ ['b7',1,2,'Kimi K2'],['b13',2,2,'Kimi K2.5'],['b20',3,2,'Kimi K3'],['n5323892b2291',4,2,'K3.2 Flash']],
+ [[0,1,0],[1,2,1],[2,3,1],[4,5,0],[5,6,1],[6,7,1],[7,8,0],[9,10,0],[10,11,0],[11,12,0],[0,9,1],[4,1,1]]],
  neural:['神经网络的复兴','从神经元到大规模视觉识别',[
  ['a0',0,1,'人工神经元'],['a7',1,1,'感知机'],['a12',2,0,'感知机的边界'],['a17',2,2,'反向传播'],['a21',3,2,'手写邮编'],['a28',3,0,'ImageNet'],['a30',4,1,'AlexNet'],['a36',5,1,'ResNet']],
  [[0,1,1],[1,2,2],[1,3,1],[3,4,0],[3,6,0],[5,6,2],[6,7,1]]],
@@ -156,7 +164,7 @@ const relNames=['技术继承','研究关联','直接影响'];
 function studioPath(key='language',selected=''){
  const r=routes[key];if(!r)return;
  const [title,caption,nodes,links]=r;
- if(!selected&&key==='language')selected='a38';
+ if(!selected&&['language','foundations'].includes(key))selected='a38';
  if(!nodes.some(n=>n[0]===selected&&available(selected)))selected=nodes.find(n=>available(n[0]))?.[0];
  studioOpen('paths','成果脉络','<small>技术脉络　/　'+caption+'</small><h3>'+title+'</h3>',
  '<div class="keyline">'+relNames.map((l,i)=>'<span class="rel'+i+'">'+l+'</span>').join('')+'</div>'+
@@ -166,7 +174,7 @@ function studioPath(key='language',selected=''){
  if(!selected){box.textContent='此主题暂无可用节点';return}
  const valid=links.filter(([p,q])=>available(nodes[p][0])&&available(nodes[q][0]));
  function plot(){
-  const mobile=box.clientWidth<630,cols=Math.max(...nodes.map(a=>a[1]))+1;
+  const mobile=box.clientWidth<Math.max(630,Math.max(...nodes.map(n=>n[1]+1))*124),cols=Math.max(...nodes.map(a=>a[1]))+1;
   const left=mobile?17:Math.max(8,50/cols),height=mobile?Math.max(324,cols*98):310;
   const pos=nodes.map(([id,x,y])=>{
     const u=left+(100-2*left)*x/(cols-1),v=16+34*y;
